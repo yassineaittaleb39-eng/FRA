@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b3fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الفرنسية والمفاهيم">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>بنك أسئلة اللغة الفرنسية + المفاهيم</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#6b6a64;--bd:#e2e0d8;--ac:#1d5fd1;--ok:#1a7f4b;--hl:#eef4ff;--rl:#fff7e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--card:#212125;--tx:#ececea;--mu:#9a9993;--bd:#34343a;--ac:#6ea0ff;--ok:#5fd394;--hl:#1f2638;--rl:#2c2619;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17171a;--card:#212125;--tx:#ececea;--mu:#9a9993;--bd:#34343a;--ac:#6ea0ff;--ok:#5fd394;--hl:#1f2638;--rl:#2c2619;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px}.sub{color:var(--mu);font-size:14px;margin:0 0 12px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:5px 11px;border-radius:99px;font:inherit;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.prog{height:6px;background:var(--bd);border-radius:9px;margin:10px 0 2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0}
+.meta{font-size:13px;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card.done{opacity:.55}
+.top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mu)}
+.tag{background:var(--bd);border-radius:6px;padding:1px 8px;color:var(--tx)}
+.st{direction:ltr;text-align:left;font-weight:600;margin:6px 0}
+ol{direction:ltr;text-align:left;margin:4px 0 0;padding:0;list-style:none}
+li{padding:3px 0;font-size:15px}li b{display:inline-block;width:22px;color:var(--ac)}
+button.d{margin-top:6px;border:0;background:none;color:var(--ac);font:inherit;font-size:13px;cursor:pointer;padding:0}
+.h{margin:22px 0 0;font-size:17px;border-bottom:2px solid var(--ac);padding-bottom:3px}
+.cp{direction:rtl;text-align:right;font-size:13.5px;line-height:1.55;color:var(--tx);background:var(--hl);border-right:3px solid var(--ac);border-radius:6px;padding:4px 9px;margin:3px 0 6px}
+.cp .eg{display:block;color:var(--mu);font-size:13px}
+.cp .eg bdi{font-style:italic}
+.cp .k{color:var(--ac);font-weight:700}
+.rl{direction:rtl;text-align:right;font-size:13.5px;background:var(--rl);border-right:3px solid #e0a100;border-radius:6px;padding:5px 9px;margin:6px 0}
+.rl .eg{display:block;color:var(--mu);font-size:13px}
+details{direction:rtl;text-align:right;margin-top:6px}
+summary{cursor:pointer;color:var(--ac);font-size:14px}
+details .st{direction:rtl;text-align:right}
+</style></head><body><main>
+<h1>📚 بنك أسئلة اللغة الفرنسية + المفاهيم</h1>
+<p class="sub">120 سؤالاً مع الأجوبة (اضغط «الجواب»). تحت كل خيار شرح المفهوم مع مثال، وفي «القاموس» ستجد كل المفاهيم مجمّعة. الأجوبة المعلّمة بـ «محتمل» تحتاج مراجعة.</p>
+<div class="bar"><input id="q" placeholder="بحث… (مثال: Zola, passive, [s], métonymie)">
+<div class="chips" id="vw"></div>
+<div class="chips" id="cats"></div><div class="chips" id="exs"></div>
+<div class="prog"><i id="pg"></i></div><div class="meta" id="mt"></div></div>
+<div id="list"></div></main>
+<script>
+const C={G:"وظائف وأصناف الكلمات",P:"الجمل والتراكيب",C:"التصريف",V:"المبني للمجهول",L:"المعجم والتكوين",F:"الصوتيات",T:"النصوص والأجناس",H:"المسرح",S:"النبرة والأسلوب",K:"الفهم القرائي",Z:"الشعر",O:"الإكمال وإعادة الترتيب"};
+const X={"23":"2023","O24":"أكتوبر 2024","J25":"يناير 2025","N25":"نونبر 2025"};
+const R=`G|23|31|Catégorie de « légumineuses » : « …substituer les légumineuses aux protéines animales »|Substantif~Déterminant~Adverbe~Adjectif
+G|N25|31|Catégorie de « doucement » : « Ces filles parlent tout doucement »|Substantif~Adjectif~Verbe~Adverbe
+G|J25|31|Catégorie de « comme » : « …comme disent les philosophes »|Conj. de coordination~Conj. de subordination~Préposition~Adverbe
+G|O24|31|Catégorie de « Attention » : « Attention ! Tu vas te faire mal »|Substantif~Verbe~Interjection~Adverbe
+G|23|32|Fonction de « Lequel » : « Lequel de ces deux livres préfères-tu ? »|Sujet~C. de nom~COI~COD
+G|N25|32|Fonction de « de la gare » : « Les voyageurs sortent de la gare »|COI~C. de nom~CC de lieu~COD
+G|J25|32|Fonction de « forgeron » : « C'est en forgeant qu'on devient forgeron »|COD~C. d'agent~Attribut du complément~Attribut du sujet
+G|O24|32|Fonction de « Ce moment-là » : « Ce moment-là, nous ne nous y attendions pas »|COD~COI~CC de lieu~CC de temps
+G|J25|34|Fonction de la subordonnée : « Je m'attends à ce qu'il arrive d'un instant à l'autre »|COD~COI~CC de temps~CC de lieu
+G|O24|34|Fonction de la subordonnée : « Mon souhait est que tu réussisses »|COD~Attribut du sujet~CC de but~Attribut du complément
+G|J25|41|Pronom relatif : « …en raison du mauvais temps, ce … je m'attendais »|dont~que~duquel~qui
+P|23|35|Nombre de propositions (Maupassant : « Mais les matelots se mettent à crier, battent leurs bordages… »)|2~3~4~5
+P|N25|35|Nombre de propositions (Zola : « Le charretier était debout… qu'on eût vidé les six berlines… »)|2~3~4~5
+P|J25|35|Nombre de propositions (Zola : « Étienne, un jour, au sortir du puits… »)|2~3~4~5
+P|O24|35|Nombre de propositions (Zola : « Les ténèbres demeuraient profondes, mais la main du vieillard… »)|3~4~5~6
+P|23|36|Laquelle contient une subordonnée RELATIVE ?|Je souhaite qu'il réussisse~Mon souhait est que mes enfants réussissent~…la variété de café que je cherchais~…jusqu'à ce que la sagesse te procure des souliers
+P|23|38|Laquelle contient une subordonnée COMPLÉTIVE ?|Nous avouerons que notre héros…~Les vêtements que j'ai achetés…~…après que vous aurez terminé~Les histoires que nous avons lues…
+P|N25|36|Laquelle contient une subordonnée COMPLÉTIVE ?|…les trois points dont nous avions besoin~Le stade où se déroule le match…~…la cause pour laquelle je me bats~L'équipe que nous avons vaincue…
+P|O24|36|Laquelle contient une subordonnée CIRCONSTANCIELLE ?|La ville où je suis né…~Je crois qu'il va faire beau~Je me demande s'il va faire beau~…bien que la maison ne soit pas achevée
+P|23|33|Laquelle est à la forme IMPERSONNELLE ?|Il est grand maintenant, votre enfant !~Il est content de nous raconter ses aventures~Il est grand temps de passer à l'action~Il a de la chance pour réussir
+P|23|34|Laquelle est une phrase COMPLEXE ?|« Au premier étage, il y avait d'abord la chambre de Madame… »~« Je n'ai, dit-il, jamais rien vu de tel »~« Le chasseur tout à fait perplexe… »~« Bientôt les deux barques… »
+P|N25|33|Laquelle est INCORRECTEMENT formulée ?|Majid partira-t-il tôt demain ?~Est-ce que Majid partira-t-il tôt demain ?~Majid partira tôt demain ?~Est-ce que Majid partira tôt demain ?
+P|N25|34|Laquelle est une phrase SIMPLE ?|Le petit garçon prend son cartable et se dirige vers l'école~S'il continue à pleuvoir, je resterai à la maison~Un mois après cette visite, monsieur Goriot en reçut une autre~Dès que je vous ferai signe, vous lancerez le diaporama
+P|J25|36|Laquelle est formée par COORDINATION ?|Comme il ne restait qu'un petit morceau de beurre…~…parce que ça leur semblait drôle~…car elle y envoyait tout le monde~Il ne pouvait plus remuer les jambes : c'était la mort bientôt
+C|23|37|Mode et temps de « voie » : « Il s'est caché de peur qu'elle ne le voie »|Présent de l'indicatif~Présent de l'impératif~Passé simple~Présent du subjonctif
+C|N25|37|Mode et temps de « courions » : « Tous les dangers que nous courions… »|Imparfait de l'indicatif~Présent de l'indicatif~Futur simple~Présent du conditionnel
+C|O24|37|Laquelle contient un conditionnel PRÉSENT ?|Vaguement, elle souriait de plaisir~Les jours de pluie, il parcourait son journal~À ta place, elle le secourrait sans aucun doute~Il pleurait comme un enfant…
+C|J25|37|« …à condition que vous … un stage d'au moins six mois… »|avez effectué~aurez effectué~ayez effectué~auriez effectué
+C|J25|33|Infinitif de « peignait » (Claude Monet peignait ses toiles)|Peindre~Peigner~Peiner~Pigner
+C|O24|33|Laquelle contient un participe passé orthographié INCORRECTEMENT ?|…la lettre que j'ai voulu écrire~…se sont écrits plusieurs lettres~…que je ne l'aurais cru~…les lettres qu'elles se sont lues
+V|23|39|Passif → actif : « Un carpeau qui n'était encore que fretin fut pris par un pêcheur… »|prend~avait pris~prit~a pris
+V|N25|39|Actif → passif : « Cet apprenant a rapidement résolu la situation-problème »|fut résolue~est résolue~sera résolue~a été résolue
+V|J25|39|Actif → passif : « Ici, on vend les bouquets de fleurs à bon prix »|…vendus à bon prix par lui~…vendus à bon prix~…vendus par bon prix~…vendus à bon prix par nous
+V|O24|39|Laquelle est à la voix PASSIVE ?|…c'est par erreur qu'elle est rentrée par là~…sont revenus de l'étranger~Ils sont passés par Londres~Elle est allée à la campagne…
+L|N25|38|Relation lexicale : (Cinéphile ; Cynophile)|Antonymie~Paronymie~Homonymie~Synonymie
+L|J25|38|Relation lexicale : (pair ; paire)|Synonymie~Homographie~Paronymie~Homophonie
+L|O24|38|Quelle liste ne contient que des synonymes du mot en gras ? (Objecter, Soulager, Durable, Subvenir)|Objecter : contester - protester - opposer - approcher - répliquer~Soulager : alléger - clamer - adoucir - consoler - apaiser~Durable : éternel - indélébile - permanent - altérable - perpétuel~Subvenir : aider - subventionner - pourvoir - secourir - soutenir
+L|23|40|Formation de « ophtalmologue »|Dérivation parasynthétique~Préfixation~Composition savante~Suffixation
+L|N25|40|Formation de « tremblement »|Composition savante~Suffixation~Dérivation parasynthétique~Préfixation
+L|J25|40|Formation de « épurer »|Composition savante~Suffixation~Emprunt~Composition populaire
+L|O24|40|Formation de « thermomètre »|Composition savante~Suffixation~Composition populaire~Préfixation
+L|23|41|« Elle nous a préparé un … qui n'est pas à dédaigner »|met~mets~mais~mes
+L|N25|41|« …l'élevage du … à soie »|vert~verre~ver~vers
+L|O24|41|« …dans une enveloppe en … »|sois~soit~soi~soie
+F|23|42|Voyelle orale ; postérieure ; arrondie ; fermée|[u]~[i]~[y]~[ø]
+F|O24|42|Consonne nasale ; sonore ; bilabiale ; occlusive|[b]~[t]~[n]~[p]
+F|23|43|Liste exacte des phonèmes vocaliques du français|4 listes API
+F|N25|42|Liste exacte des semi-voyelles|[j];[ɥ];[w]~[j];[y];[w]~[j];[ɥ];[u]~[i];[ɥ];[w]
+F|J25|42|Liste exacte des voyelles nasales|4 listes API
+F|23|44|Mot où « ch » se prononce [k]|Charade~Orchidée~Ranch~Bronchite
+F|N25|43|Mot où l'on entend [s]|poison~cousin~raisonnable~vraisemblable
+F|J25|43|Où entend-on le phonème [g] ?|La seconde~La fécondité~Le gypse~Les gens
+F|O24|43|Où entend-on le phonème [t] ?|La démocratie~Des portions~Des acrobaties~Un grand arrêt
+F|N25|44|Dans quel groupe la liaison est-elle INACCEPTABLE ?|Les horaires~Les hormones~Les héros~Les hommes
+F|O24|44|Dans quel choix la liaison est-elle OBLIGATOIRE ?|En haut~Les chiens aboient~Un goût acide~Les hirondelles
+F|J25|44|Découpage syllabique de « électricité »|é/lect/ri/ci/té~él/ec/tri/ci/té~é/lec/tri/ci/té~é/le/ctri/ci/té
+F|23|45|Transcription de « Mes clients sont les héros de mes histoires de marketing »|4 transcriptions API
+F|N25|45|Transcription de « accompagnement »|4 transcriptions API
+F|J25|45|Transcription de « vraisemblablement »|4 transcriptions API
+F|O24|45|Transcription de « occasionnellement »|4 transcriptions API
+T|23|46|Type du texte (biodiversité : « En premier lieu… En dernier lieu… »)|Narratif~Descriptif~Argumentatif~Injonctif
+T|N25|48|Type du texte (Dickens : « …une table de sapin, une chandelle… »)|Injonctif~Descriptif~Argumentatif~Explicatif
+T|J25|48|Type dominant (Zola, La Débâcle : le camp près de Mulhouse)|Informatif~Descriptif~Injonctif~Explicatif
+T|O24|48|Type dominant (Euler : pincettes de cheminée et magnétisme)|Narratif~Descriptif~Argumentatif~Explicatif
+T|23|47|But de l'écrit fonctionnel (mode d'emploi d'une cafetière)|Notice de fabrication~Notice d'utilisation~Consignes de sécurité~Consignes d'évacuation
+T|N25|47|Visée du texte (« Cette cuisinière est destinée à un usage domestique uniquement… »)|Notice de fabrication~Composantes d'un appareil~Mode d'installation~Précautions d'emploi
+T|O24|47|Visée du texte (le guépard, Demaison)|Décrire l'aspect physique~Décrire le lieu de vie~Expliquer un trait de caractère~Informer sur l'origine
+T|J25|47|Visée de l'auteur (Montaigne, Essais)|Condamner les étrangers~Exalter les compatriotes~Rejeter la différence~Défendre la diversité
+T|N25|46|Genre de l'extrait (Beaumarchais, Le mariage de Figaro)|Narratif~Épistolaire~Théâtral~Poétique
+T|J25|46|Genre de l'extrait (Camus, Réflexions sur la guillotine)|Argumentatif~Narratif~Théâtral~Épistolaire
+T|O24|46|Genre de l'extrait (Mme de Sévigné à Mme de Grignan)|Narratif~Argumentatif~Théâtral~Épistolaire
+T|23|56|Type de description (le roi Louis X comparé à son père)|Parallèle~Topographique~Portrait~Chronologique
+H|23|49|À qui Rosine s'adresse-t-elle ? (Le Barbier de Séville, « à part »)|Au Comte~À Bartholo~À elle-même et au public~Au Comte et à Bartholo
+H|23|50|Intention de Don Diègue (Corneille, Le Cid)|Dénoncer un meurtre~Décrire un meurtre~Raconter un meurtre~Justifier un meurtre
+H|23|54|Type de comique (Molière, Le Bourgeois gentilhomme)|Comique de mœurs~Comique de mots~Comique de gestes~Comique de situation
+H|N25|49|Terme pour la phrase entre parenthèses (« Il s'approche et baise le bas de l'habit… »)|Scène~Aparté~Tirade~Didascalie
+H|O24|49|Terme pour la réplique de Créon (Anouilh, Antigone)|Monologue~Aparté~Tirade~Répartie
+S|N25|50|Tonalité dominante (Chénier : « Ô jours de mon printemps… »)|Comique~Épique~Fantastique~Lyrique
+S|J25|50|Tonalité dominante (Zola, Germinal : agonie de la bête)|Pathétique~Épique~Ironique~Fantastique
+S|O24|50|Tonalité dominante (Dickens : nuit froide et sombre)|Tragique~Épique~Pathétique~Lyrique
+S|N25|54|Figure de style (Antigone : « Le jardin dormait encore… »)|Anaphore~Personnification~Oxymore~Comparaison
+S|J25|53|Figure de style (« …ses yeux graves… un petit sourire triste »)|Métonymie~Personnification~Hyperbole~Oxymore
+S|O24|54|Figure de style (« Cet élève maîtrise bien la langue de Molière »)|Litote~Périphrase~Métonymie~Métaphore
+S|23|51|Valeur de l'imparfait (« Ils marchaient depuis la première aube… »)|Durative~Potentialité~Hypothétique~Itérative
+S|N25|51|Valeur du présent (« La terre effectue un tour complet autour du soleil… »)|D'énonciation~De narration~Historique~D'injonction
+S|O24|51|Valeur du futur simple (« On sonne ; ce sera mon voisin »)|Action à venir~Demande~Supposition~Fait soumis à une condition
+K|23|48|Que évoquent les adjectifs (vieux, crevassé, pourri…) ? (Balzac)|Émerveillement~Indifférence~Dégoût~Satisfaction
+K|N25|53|Sentiment de l'expéditrice (« J'aurais tellement aimé partir avec toi ! »)|La joie~La satisfaction~Le doute~Le regret
+K|J25|52|Sentiment de Sami (ne veut plus jouer car Amine est meilleur)|La paresse~La joie~L'indifférence~La jalousie
+K|N25|52|Trait de caractère du vieux paysan|L'égoïsme~La générosité~La sociabilité~La solidarité
+K|O24|52|Trait de caractère de l'hyène|La convoitise~La générosité~L'indifférence~La solidarité
+K|23|52|Lien logique du connecteur en gras « Cependant » (Zola, Nana)|Opposition~Conséquence~Cause~Explication
+K|23|53|Cause de la première surprise du concierge|Un miroir brisé~Le poisson a vidé son bol~Le bol s'est brisé~Le concierge a vidé une bouteille
+K|J25|49|Pourquoi le père Lambert n'apprend-il pas son métier à Louis ? (Balzac)|Louis est le fils unique du couple Lambert~Le père Lambert trouve son métier trop difficile pour un petit enfant~La maman Lambert choisit un autre métier pour son fils~Le projet du père ne rapporte pas beaucoup
+K|J25|51|Pourquoi M. Robert n'a-t-il pas coupé les branches du troisième arbre ?|Il n'a pas fini de couper les branches des autres arbres~Il n'avait pas de scie~Le jardin était à côté de la gare~Le portail du jardin était fermé
+K|O24|53|Moralité de l'histoire du disciple et du Sage|On peut atteindre le savoir absolu dans les grottes~…en acceptant son imperfection~…par la lecture des piles de livres~…en ayant confiance en soi
+Z|23|55|Type de vers (Valéry, Le cimetière marin)|Alexandrins~Décasyllabes~Octosyllabes~Heptasyllabes
+Z|N25|56|Nombre de syllabes (Banville : « Lorsque, ma sœur et moi, dans les forêts profondes »)|9~12~10~11
+Z|J25|56|Type de vers (Baudelaire : « J'ai longtemps habité sous de vastes portiques »)|Octosyllabes~Ennéasyllabes~Décasyllabes~Hendécasyllabes
+Z|O24|56|Type de vers (Rimbaud : « Des nuits du blond et de la brune »)|Hexasyllabes~Heptasyllabes~Octosyllabes~Décasyllabes
+Z|N25|55|Rimes (Hugo : « Cet homme, dans quelque ruine… »)|Riches et croisées~Suffisantes et plates~Riches et embrassées~Pauvres et embrassées
+Z|J25|55|Rimes (Charles d'Orléans : « Le temps a laissé son manteau »)|Suffisantes et embrassées~Riches et croisées~Pauvres et embrassées~Suffisantes et croisées
+Z|O24|55|Rimes (Verlaine : « Une aube affaiblie »)|Riches et croisées~Suffisantes et plates~Suffisantes et croisées~Pauvres et embrassées
+O|23|59|Connecteurs dans l'ordre (conte des grenouilles)|4 listes (Dès que, Au bout de, Alors qu', Au fil, tandis qu', Après, C'est alors qu')
+O|N25|59|Connecteurs dans l'ordre (explorations au XVe siècle)|Ainsi - afin de - Mais - car~afin de - car - Ainsi - Mais~afin de - car - Mais - Ainsi~Mais - afin de - Ainsi - car
+O|J25|59|Connecteurs dans l'ordre (cette croûte, la neige)|cependant - donc - aussi - mais - malgré~malgré - cependant - aussi - mais - donc~malgré - aussi - cependant - mais - donc~mais - cependant - aussi - malgré - donc
+O|N25|57|Mots dans l'ordre (le cheval de Slimane)|4 listes
+O|J25|57|Mots dans l'ordre (le jardin : maison, murettes, cabane…)|4 listes
+O|O24|57|Mots dans l'ordre (portrait de Martin : épaules, cheveux, visage…)|4 listes
+O|23|58|Ordre des vers (« Rien n'a changé. J'ai tout revu : l'humble tonnelle »)|4 ordres
+O|J25|58|Ordre des vers (« Certain renard gascon… »)|4 ordres
+O|O24|58|Ordre des vers (« Un soldat jeune, bouche ouverte, tête nue »)|4 ordres
+O|23|60|Ordre des parties (le colibri et l'incendie de forêt)|4 ordres
+O|N25|60|Ordre des parties (poulet rôti changé en crapaud)|4 ordres
+O|J25|60|Ordre des phrases (Rex, le berger malinois)|4 ordres
+O|O24|60|Ordre des parties (Julien, la pharmacie et Mistigri)|4 ordres
+O|23|57|Quelle partie du conte est la situation finale ? (Empereur et Impératrice)|1~2~4~5
+O|O24|59|Quelle partie du conte est la situation finale ? (rats et joueur de flûte)|5~2~1~4
+O|J25|54|Quelle réplique constitue la fin du dialogue ?|7~3~5~1
+O|N25|58|Ordre des éléments de la lettre administrative|4 listes`.split("\n").map((l,i)=>{const a=l.split("|");return{id:i,c:a[0],e:a[1],n:a[2],s:a[3],o:a[4].split("~")}});
+const AN="ADBCDCDDBBE"+"BBCACAEDCBBCC"+"DACCAB"+"CDBE"+"BDDCBEABCD"+"AE?ADBDADCDC?ADA"+"CBBDBDCDCADA"+"CDBDC"+"DACBABAEC"+"CDDAAACEEE"+"BBECACA"+"DBBDDBBACCADACBBC";
+const U=new Set([5,7,10,20,39,71,79,81,82,86,93,95,101,102]);
+
+/* ===== القاموس: [عنوان القسم, {مصطلح:[شرح, مثال]}] ===== */
+const G=[
+["أصناف الكلمات",{
+"Substantif":["اسم: يسمّي شخصاً أو شيئاً أو فكرة، ويسبقه محدِّد.","« la table, Youssef, la joie »"],
+"Déterminant":["كلمة تسبق الاسم وتحدّد جنسه وعدده (أداة، إشارة، ملكية، عدد).","« le, un, ce, mon, trois » + livre"],
+"Adverbe":["كلمة ثابتة لا تتغيّر؛ تعدّل فعلاً أو صفة أو ظرفاً (طريقة، زمان، مكان، كمية).","« Elle parle doucement. » · « très grand »"],
+"Adjectif":["صفة: تنعت الاسم وتتفق معه في الجنس والعدد.","« une robe rouge »"],
+"Verbe":["كلمة تتصرّف حسب الزمن والشخص وتدلّ على فعل أو حالة.","« Ils chantent. »"],
+"Conj. de coordination":["حرف عطف يربط عناصر أو جملاً متساوية: mais, ou, et, donc, or, ni, car.","« Il est petit mais fort. »"],
+"Conj. de subordination":["أداة تبعية تُدخل جملة تابعة: que, quand, parce que, si, bien que, comme (بمعنى لأن).","« Je pense qu'il viendra. »"],
+"Préposition":["حرف جر ثابت يربط اسماً أو فعلاً بما بعده: à, de, en, dans, pour, par, avec, sans.","« un livre de Zola »"],
+"Interjection":["كلمة تعبّر عن انفعال أو تنبيه وتقف وحدها.","« Aïe ! Hélas ! Attention ! Chut ! »"]
+}],
+["وظائف الكلمات",{
+"Sujet":["الفاعل: من يقوم بالفعل أو يتّصف به. السؤال: qui est-ce qui + الفعل ؟","« Le chat dort. » ← le chat"],
+"COD":["مفعول به مباشر بلا حرف جر. السؤال: qui ? / quoi ? بعد الفعل.","« Il mange une pomme. »"],
+"COI":["مفعول به غير مباشر بحرف جر (à / de). السؤال: à qui ? de quoi ?","« Il parle à son ami. »"],
+"C. de nom":["مكمّل اسم: يأتي بعد اسم بحرف جر (de, à, en) ويحدّده.","« la porte de la maison »"],
+"CC de lieu":["ظرف مكان: يجيب عن Où ؟ ويمكن حذفه أو نقله.","« Il travaille à Agadir. »"],
+"CC de temps":["ظرف زمان: يجيب عن Quand ؟","« Il arrive demain. »"],
+"CC de but":["ظرف غاية: يجيب عن Pour quoi faire ؟ (pour, afin de)","« Il court pour gagner. »"],
+"C. d'agent":["مع المبني للمجهول: يدلّ على من قام بالفعل (par / de).","« Le voleur est arrêté par la police. »"],
+"Attribut du sujet":["يصف الفاعل بعد فعل الحالة: être, devenir, sembler, paraître, rester.","« Il devient forgeron. »"],
+"Attribut du complément":["يصف المفعول به COD بعد أفعال مثل rendre, trouver, nommer, croire.","« Je trouve ce film excellent. »"]
+}],
+["ضمائر الوصل",{
+"qui":["فاعل في الجملة النسبية.","« L'homme qui parle est mon oncle. »"],
+"que":["COD في الجملة النسبية (يأتي قبل الفاعل).","« Le livre que je lis est long. »"],
+"dont":["يعوّض مركّباً بـ de (parler de, avoir besoin de, se souvenir de).","« Le film dont je parle. »"],
+"duquel":["= de + lequel؛ يأتي بعد حرف جر مركّب (au pied de, près de).","« Le mur au pied duquel il s'assit. »"]
+}],
+["الجمل والتراكيب",{
+"Proposition":["قضية = فعل مصرّف واحد مع متعلّقاته. عدد القضايا = عدد الأفعال المصرّفة.","« Il pleut et je sors » = قضيتان"],
+"Phrase simple":["جملة بسيطة: فعل مصرّف واحد = قضية واحدة.","« Un mois après, il reçut une lettre. »"],
+"Phrase complexe":["جملة معقّدة: عدة أفعال مصرّفة = عدة قضايا (تنسيق / تجاور / تبعية).","« Je crois qu'il viendra. »"],
+"Subordonnée relative":["تبدأ بضمير وصل (qui, que, dont, où, lequel) وتكمل اسماً سابقاً يسمى antécédent.","« La ville où je suis né » (antécédent: ville)"],
+"Subordonnée complétive":["تبدأ بـ que (أو si في الاستفهام غير المباشر) وتكمل فعلاً؛ يمكن تعويضها بـ cela.","« Je crois qu'il viendra. » · « Je me demande s'il vient. »"],
+"Subordonnée circonstancielle":["تبدأ بأداة ربط (quand, parce que, bien que, si, après que, jusqu'à ce que) وتبيّن زماناً أو سبباً أو شرطاً أو تنازلاً.","« Bien que la maison ne soit pas finie… »"],
+"Coordination":["ربط قضيتين متساويتين بأداة عطف: mais, ou, et, donc, or, ni, car.","« Il pleut, mais je sors. »"],
+"Juxtaposition":["قضيتان متتاليتان بلا أداة ربط، تفصل بينهما علامة ترقيم (, ; :).","« Il pleut ; je reste. »"],
+"Subordination":["قضية تابعة تعتمد على قضية رئيسية بأداة تبعية.","« Je reste parce qu'il pleut. »"],
+"Phrase impersonnelle":["فاعلها « il » محايد لا يعود على أحد (il pleut, il faut, il est temps de…).","« Il est grand temps de partir. » ≠ « Il est grand » (شخص)"],
+"Phrase interrogative":["الاستفهام: inversion أو est-ce que أو نغمة. لا نجمع inversion مع est-ce que.","« Partira-t-il ? » ✓ · « Est-ce qu'il part ? » ✓ · « Est-ce qu'il part-il ? » ✗"],
+"Voix passive":["être + participe passé (يوافق الفاعل) + par/de + complément d'agent.","« Le chat est caressé par l'enfant. »"]
+}],
+["الأزمنة والصيغ",{
+"Présent de l'indicatif":["حدث حاضر أو حقيقة عامة.","« il voit »"],
+"Présent de l'impératif":["أمر بلا فاعل (2 sg / 1 pl / 2 pl).","« Vois ! · Voyons ! »"],
+"Passé simple":["زمن الحكاية: حدث ماضٍ منتهٍ.","« Il vit un lion. · Il alla au marché. »"],
+"Présent du subjonctif":["بعد que مع: il faut que, pour que, de peur que, bien que, vouloir que.","« de peur qu'elle ne voie »"],
+"Imparfait de l'indicatif":["ماضٍ ممتد أو معتاد: -ais, -ait, -ions, -iez, -aient.","« nous courions »"],
+"Futur simple":["مستقبل: جذر + -rai, -ras, -ra, -rons, -rez, -ront.","« nous courrons »"],
+"Présent du conditionnel":["جذر المستقبل + نهايات imparfait: -rais, -rait, -rions… (rr مزدوجة في courir).","« nous courrions · il viendrait »"],
+"avez effectué":["passé composé: avoir (présent indicatif) + participe passé.","« vous avez effectué »"],
+"aurez effectué":["futur antérieur: avoir (futur) + participe passé.","« vous aurez effectué »"],
+"ayez effectué":["passé du subjonctif: avoir (subjonctif) + participe passé؛ يأتي بعد à condition que.","« à condition que vous ayez effectué »"],
+"auriez effectué":["conditionnel passé: avoir (conditionnel) + participe passé.","« vous auriez effectué »"]
+}],
+["المعجم والتكوين",{
+"Antonymie":["كلمتان متضادتان في المعنى.","grand ≠ petit"],
+"Synonymie":["كلمتان متقاربتان في المعنى.","beau ≈ joli"],
+"Paronymie":["كلمتان متشابهتان في الشكل والنطق تقريباً ومختلفتان في المعنى.","cinéphile / cynophile · éruption / irruption"],
+"Homonymie":["كلمات متماثلة في النطق و/أو الكتابة بمعانٍ مختلفة (تشمل homophones وhomographes).","« mur / mûr » · « louer (كراء) / louer (مدح) »"],
+"Homographie":["نفس الكتابة، معنيان مختلفان (وقد يختلف النطق).","« les fils (خيوط) / le fils (ابن) »"],
+"Homophonie":["نفس النطق، وكتابة ومعنى مختلفان.","pair / paire / père"],
+"Dérivation parasynthétique":["سابقة ولاحقة معاً في آن واحد، ولا توجد الكلمة بإحداهما وحدها.","« embellir » = en + bel + ir (لا « embel » ولا « bellir »)"],
+"Préfixation":["سابقة + جذر.","« re-faire, in-utile, dé-faire »"],
+"Suffixation":["جذر + لاحقة.","« trembler → tremblement » · « lent → lentement »"],
+"Composition savante":["اتحاد عناصر من اليونانية أو اللاتينية.","« thermo + mètre » · « ophtalmo + logue »"],
+"Composition populaire":["اتحاد كلمات فرنسية مستقلة.","« porte-monnaie, chou-fleur, rouge-gorge »"],
+"Emprunt":["كلمة مأخوذة من لغة أخرى.","« week-end (إنجليزية) · pizza (إيطالية) »"],
+"Aucun des choix précédents":["لا شيء مما سبق: اختره فقط إذا كانت الخيارات A–D كلها خاطئة.",""]
+}],
+["المتجانسات الصوتية (Homophones)",{
+"met":["فعل mettre (il met).","« Il met son manteau. »"],
+"mets":["اسم: طبق طعام؛ أو فعل mettre (je/tu mets).","« Un mets délicieux. » · « Tu mets la table. »"],
+"mais":["حرف عطف (لكن).","« Il est pauvre mais heureux. »"],
+"mes":["محدِّد ملكية جمع.","« mes livres »"],
+"vert":["لون / صفة.","« un arbre vert »"],
+"verre":["كأس أو زجاج.","« un verre d'eau »"],
+"ver":["دودة.","« un ver de terre » · « ver à soie »"],
+"vers":["حرف جر (نحو) أو بيت شعري.","« Il va vers la mer. »"],
+"sois":["فعل être (subjonctif / impératif).","« Sois sage ! »"],
+"soit":["être (subjonctif: qu'il soit) أو أداة: soit… soit (إمّا… أو).","« soit du thé, soit du café »"],
+"soi":["ضمير انعكاسي عام.","« Chacun pour soi. »"],
+"soie":["حرير.","« une chemise en soie »"]
+}],
+["الصوتيات",{
+"[u]":["صائت شفوي، خلفي، مدوّر، مغلق (ou).","« roue, loup »"],
+"[i]":["صائت شفوي، أمامي، غير مدوّر، مغلق.","« ami, vie »"],
+"[y]":["صائت شفوي، أمامي، مدوّر، مغلق (u).","« tu, rue »"],
+"[ø]":["صائت شفوي، أمامي، مدوّر، نصف مغلق (eu).","« feu, bleu »"],
+"[b]":["صامت شفوي (bilabiale)، انفجاري، مجهور.","« bon »"],
+"[p]":["صامت شفوي (bilabiale)، انفجاري، مهموس.","« pain »"],
+"[t]":["صامت لثوي-سنّي، انفجاري، مهموس.","« table »"],
+"[n]":["صامت أنفي، مجهور، لثوي.","« nuit »"],
+"[m]":["صامت أنفي، مجهور، شفوي (bilabiale)، انفجاري.","« main »"],
+"[j]":["نصف صائت (yod).","« pied, fille »"],
+"[ɥ]":["نصف صائت (u قصير).","« nuit, huit »"],
+"[w]":["نصف صائت (ou قصير).","« oui, moi »"],
+"Liaison":["الوصل: نطق الحرف الأخير الصامت من كلمة مع الصائت الأول في الكلمة التالية.","« les‿amis [lezami] »"],
+"Liaison obligatoire":["بين محدِّد+اسم، صفة+اسم، ضمير+فعل، وبعد حروف جر قصيرة (en, dans, chez).","« un‿ami · ils‿ont · en‿avion »"],
+"Liaison interdite":["قبل h aspiré، وبعد اسم مفرد، وبعد et.","« les | héros · un goût | acide »"],
+"H muet / H aspiré":["h muet يسمح بالوصل والحذف؛ h aspiré يمنعهما.","« l'homme, les‿hommes » ≠ « le héros, les | haricots »"]
+}],
+["أنواع النصوص",{
+"Narratif":["يحكي أحداثاً مرتبة زمنياً: أفعال حركة، passé simple/imparfait، فاعلون.","« Il ouvrit la porte, entra et s'assit. »"],
+"Descriptif":["يصف شخصاً أو مكاناً أو شيئاً: صفات، imparfait/présent، تحديد المكان.","« La salle est vaste, claire, pleine de livres. »"],
+"Argumentatif":["يدافع عن رأي (thèse) بحجج وروابط منطقية (en premier lieu, en effet, donc).","« Il faut protéger la nature, car… »"],
+"Injonctif":["يعطي أوامر أو إرشادات: impératif أو infinitif.","« Mélangez la farine et le sucre. »"],
+"Explicatif":["يشرح ظاهرة أو سبباً: لماذا/كيف، parce que, en effet.","« L'eau bout parce que… »"],
+"Informatif":["ينقل وقائع موضوعية (خبر، تقرير).","« Hier, un incendie a détruit un entrepôt. »"],
+"Épistolaire":["رسالة: مكان وتاريخ، صيغة نداء، توقيع.","« Ma chère fille, … Je t'embrasse. »"],
+"Théâtral":["حوار بين شخصيات مع أسماء المتكلمين وdidascalies.","« FIGARO. — Monsieur ! (Il sort.) »"],
+"Poétique":["أبيات وقوافٍ ومقاطع (strophes).","« أبيات مقسّمة إلى strophes بقوافٍ »"],
+"Parallèle":["وصف مقارن: يقابل بين شخصين أو شيئين (تشابه/اختلاف).","« Le fils est brave, le père est prudent. »"],
+"Topographique":["وصف مكان وتنظيمه (من الأعلى للأسفل، من اليمين لليسار).","« Au fond, une fenêtre ; à gauche, un lit. »"],
+"Portrait":["وصف شخص: مظهر خارجي + طباع.","« Grand, brun, l'air sévère mais généreux. »"],
+"Chronologique":["وصف تطوّر شيء عبر الزمن.","« D'abord village, puis bourg, enfin ville. »"],
+"Notice de fabrication":["كيف يُصنع شيء (مكوّنات + خطوات).","وصفة أو دليل صنع"],
+"Notice d'utilisation":["كيف يُستعمل جهاز (mode d'emploi).","« Appuyez sur le bouton pour allumer. »"],
+"Consignes de sécurité":["تعليمات لتفادي الخطر أثناء الاستعمال.","« Ne touchez pas la plaque chaude. »"],
+"Consignes d'évacuation":["ماذا نفعل عند الخطر (حريق): مخارج، تجمّع.","« Gagnez la sortie sans courir. »"],
+"Composantes d'un appareil":["قائمة أجزاء الجهاز وأسماؤها.","« 1. couvercle · 2. réservoir · 3. filtre »"],
+"Mode d'installation":["كيفية تركيب الجهاز أو تثبيته.","« Branchez l'appareil sur une prise murale. »"],
+"Précautions d'emploi":["تحذيرات وحدود الاستعمال (ما يُسمح به وما لا).","« Usage domestique uniquement. »"]
+}],
+["المسرح",{
+"Scène":["قسم من الفصل (acte)؛ تتغيّر بدخول شخصية أو خروجها.","« Acte I, scène 2 »"],
+"Aparté":["كلام يقوله الشخص لنفسه أو للجمهور ولا يسمعه الآخرون (« à part »).","« ROSINE, à part : Il me trompe… »"],
+"Tirade":["رد طويل متصل لشخصية واحدة.","تيرادة Don Diègue / Rodrigue"],
+"Didascalie":["إرشاد إخراجي: حركات، ديكور، نبرة (بين قوسين / مائل).","« (Il s'approche et salue.) »"],
+"Monologue":["شخصية وحدها تتحدّث مع نفسها أو مع الجمهور.","« Être ou ne pas être… »"],
+"Répartie":["جواب سريع وذكي.","« — Tu mens ! — Pas plus que toi. »"],
+"Comique de mœurs":["سخرية من عيوب المجتمع وعاداته.","« المتطلّع الذي يقلّد النبلاء »"],
+"Comique de mots":["ضحك ناتج عن الألفاظ: جناس، تكرار، لهجة، quiproquo لفظي.","« un jeu de mots »"],
+"Comique de gestes":["ضحك ناتج عن الحركات: سقوط، ضرب، مقلّدات.","« Il tombe de sa chaise. »"],
+"Comique de situation":["ضحك ناتج عن موقف: لبس (quiproquo)، تنكّر، مفارقة.","« Deux personnes se prennent l'une pour l'autre. »"]
+}],
+["النبرة والأسلوب",{
+"Comique":["يثير الضحك.","« Il tombe de sa chaise en saluant. »"],
+"Épique":["بطولة ومعارك وجموع ومبالغة تمجّد الفعل.","« Mille guerriers chargent, la terre tremble. »"],
+"Fantastique":["حدث غير طبيعي يقتحم الواقع ويثير التردّد أو الخوف.","« Le portrait cligna de l'œil. »"],
+"Lyrique":["تعبير ذاتي عن مشاعر (حب، حنين، حزن)؛ ضمير « je »، نداء « Ô… ».","« Ô jours de mon enfance ! »"],
+"Pathétique":["يثير الشفقة والتأثر بمعاناة أحد.","« L'enfant, en larmes, appelait sa mère. »"],
+"Ironique":["يقول عكس ما يقصد للسخرية.","« Quel beau temps ! » (تحت المطر)"],
+"Tragique":["قدر محتوم، موت، مصير لا مفر منه.","« Rien ne pouvait sauver le héros du destin. »"],
+"Anaphore":["تكرار كلمة في بداية جمل أو أبيات متتالية.","« J'aime la mer, j'aime le vent, j'aime la nuit. »"],
+"Personnification":["إعطاء صفات إنسان لشيء أو حيوان.","« La lune sourit aux voyageurs. »"],
+"Oxymore":["جمع كلمتين متضادتين متجاورتين.","« un silence assourdissant · une obscure clarté »"],
+"Comparaison":["تشبيه بأداة (comme, tel, semblable à, pareil à).","« Il est fort comme un lion. »"],
+"Métaphore":["تشبيه بلا أداة.","« Cet homme est un lion. »"],
+"Métonymie":["استبدال كلمة بأخرى مرتبطة بها (الوعاء/المحتوى، المؤلف/الكتاب، المكان/الناس).","« Boire un verre · lire Molière · maîtriser la langue de Molière »"],
+"Hyperbole":["مبالغة.","« Je meurs de faim. »"],
+"Litote":["قول أقل لإيحاء أكثر.","« Ce n'est pas mauvais. » (= c'est très bon)"],
+"Périphrase":["استبدال كلمة بعبارة تصفها.","« la Ville Lumière » = Paris"]
+}],
+["قيم الأزمنة",{
+"Durative":["الـ imparfait يدلّ على حدث يستمر مدة في الماضي.","« Ils marchaient depuis l'aube. »"],
+"Itérative":["الـ imparfait يدلّ على تكرار أو عادة.","« Chaque matin, il courait. »"],
+"Hypothétique":["imparfait بعد si ينتج conditionnel في الجواب.","« Si j'avais le temps, je viendrais. »"],
+"Potentialité":["imparfait يعبّر عن حدث كاد أن يقع.","« Un pas de plus et il tombait. »"],
+"D'énonciation":["présent لحدث وقت الكلام.","« Il pleut maintenant. »"],
+"De narration":["présent لسرد أحداث ماضية بحيوية.","« Soudain, il ouvre la porte… »"],
+"Historique":["présent لحدث تاريخي ماضٍ.","« En 1912, le Titanic coule. »"],
+"D'injonction":["présent بمعنى الأمر.","« Tu prends ce chemin et tu te tais. »"],
+"De vérité générale":["présent لحقيقة ثابتة وعلمية (لا يرتبط بزمن الكلام).","« La terre tourne autour du soleil. »"],
+"Action à venir":["futur لحدث مستقبلي.","« Demain, il partira. »"],
+"Demande":["futur بمعنى الطلب أو الأمر المخفّف.","« Tu viendras me voir. »"],
+"Supposition":["futur للتخمين في الحاضر.","« On sonne ; ce sera le facteur. »"],
+"Fait soumis à une condition":["futur في جواب شرط (si + présent).","« S'il fait beau, nous sortirons. »"]
+}],
+["الفهم القرائي",{
+"Opposition":["رابط تضاد: mais, cependant, pourtant, or, au contraire.","« Il est petit, cependant il est fort. »"],
+"Conséquence":["رابط نتيجة: donc, c'est pourquoi, si bien que, ainsi.","« Il pleut, donc je reste. »"],
+"Cause":["رابط سبب: car, parce que, puisque, en effet.","« Je reste car il pleut. »"],
+"Explication":["رابط شرح: c'est-à-dire, en effet, autrement dit.","« Il est affamé, c'est-à-dire qu'il n'a rien mangé. »"],
+"Joie":["سرور وفرح.","« Elle sauta de joie. »"],
+"Satisfaction":["رضا عن نتيجة.","« Il sourit, content de son travail. »"],
+"Doute":["شك وعدم يقين.","« Il hésitait, incertain. »"],
+"Regret":["ندم أو أسف على ما فات (conditionnel passé: j'aurais aimé…).","« J'aurais tant aimé partir avec toi ! »"],
+"Paresse":["كسل وتجنّب الجهد.","« Il traînait au lit, sans rien faire. »"],
+"Indifférence":["لامبالاة.","« Il haussa les épaules, sans répondre. »"],
+"Jalousie":["غيرة من تفوّق الآخر.","« Il refuse de jouer car l'autre est meilleur. »"],
+"Égoïsme":["حبّ النفس وعدم مشاركة الآخرين.","« Il garde tout pour lui. »"],
+"Générosité":["كرم وعطاء.","« Il partage son pain avec tous. »"],
+"Sociabilité":["حبّ الاختلاط مع الناس.","« Il invite ses voisins chaque semaine. »"],
+"Solidarité":["تعاون ومساندة.","« Les villageois s'entraident. »"],
+"Convoitise":["طمع ورغبة في ما عند الآخر.","« Il regardait le butin avec envie. »"],
+"Émerveillement":["انبهار.","« Les enfants admirent le feu d'artifice. »"],
+"Dégoût":["اشمئزاز (صفات: vieux, crevassé, pourri…).","« une odeur écœurante »"]
+}],
+["الشعر",{
+"Alexandrins":["بيت من 12 مقطعاً (6 + 6).","« 12 syllabes »"],
+"Décasyllabes":["بيت من 10 مقاطع (4+6 أو 5+5).","« 10 syllabes »"],
+"Octosyllabes":["بيت من 8 مقاطع.","« 8 syllabes »"],
+"Heptasyllabes":["بيت من 7 مقاطع.","« 7 syllabes »"],
+"Hexasyllabes":["بيت من 6 مقاطع.","« 6 syllabes »"],
+"Ennéasyllabes":["بيت من 9 مقاطع.","« 9 syllabes »"],
+"Hendécasyllabes":["بيت من 11 مقطعاً.","« 11 syllabes »"],
+"Riches":["قافية غنية: 3 أصوات متطابقة فأكثر.","« fortune / importune »"],
+"Suffisantes":["قافية كافية: صوتان متطابقان.","« amour / jour »"],
+"Pauvres":["قافية فقيرة: صوت واحد.","« ami / vie »"],
+"Croisées":["قوافٍ متقاطعة ABAB.","جملة 1 مع 3، 2 مع 4"],
+"Plates":["قوافٍ متتابعة AABB.","1 مع 2، 3 مع 4"],
+"Embrassées":["قوافٍ متعانقة ABBA.","1 مع 4، 2 مع 3"]
+}],
+["ترتيب النصوص",{
+"Situation initiale":["بداية الحكاية: تقديم الشخصيات والزمان والمكان.","« Il était une fois… »"],
+"Élément perturbateur":["حدث يكسر التوازن ويطلق الأحداث.","« Un jour, un orage détruisit la récolte. »"],
+"Péripéties":["الأحداث المتتالية لمحاولة حلّ المشكل.","« Le héros traverse la forêt… »"],
+"Résolution":["الحدث الذي يحلّ المشكل.","« Il trouva enfin le remède. »"],
+"Situation finale":["نهاية الحكاية: وضع جديد مستقر.","« Depuis ce jour, ils vécurent heureux. »"],
+"Lettre administrative":["الترتيب: المرسل ← المكان والتاريخ ← المرسل إليه ← الموضوع ← صيغة النداء ← المتن ← صيغة التحية ← التوقيع.","« Objet : demande de congé. Monsieur le Directeur, … »"]
+}]
+];
+const n=s=>s.toLowerCase().replace(/^(l'|la |le |les )/,"").trim();
+const M={};G.forEach(([t,o])=>Object.keys(o).forEach(k=>{M[n(k)]={k,ar:o[k][0],ex:o[k][1],g:t}}));
+function look(o){const a=M[n(o)];if(a)return[a];const p=o.split(" et ");if(p.length===2){const x=M[n(p[0])],y=M[n(p[1])];if(x&&y)return[x,y]}return[]}
+const eh=(e,named)=>'<div class="cp">'+(named?'<span class="k"><bdi dir="ltr">'+e.k+'</bdi></span> — ':'')+e.ar+(e.ex?'<span class="eg"><bdi dir="ltr">'+e.ex+'</bdi></span>':'')+'</div>';
+function cx(o){const l=look(o);return l.map(e=>eh(e,l.length>1)).join("")}
+
+/* ===== قواعد الحل: {c?,re,a,e,k?} ===== */
+const RU=[
+{re:/^Catégorie/,a:"صنّف الكلمة حسب دورها في الجملة لا شكلها: تتصرّف ← فعل؛ تتبع اسماً وتتفق معه ← صفة؛ ثابتة وتعدّل فعلاً ← ظرف؛ تسبق اسماً وتحدّده ← محدِّد.",e:"« Il parle doucement » (ظرف) ≠ « Il est doux » (صفة)"},
+{re:/^Fonction de la subordonnée/,a:"اطرح السؤال على الجملة التابعة كلها: qui/quoi؟ ← COD؛ à/de quoi؟ ← COI؛ quand؟ ← CC de temps؛ pour quoi faire؟ ← CC de but؛ وبعد être ← attribut.",e:"« Je veux qu'il vienne » : je veux quoi ? ← COD",k:["Subordonnée complétive","Subordonnée circonstancielle"]},
+{re:/^Fonction/,a:"حوّل الجملة إلى أسئلة: Qui ؟ ← sujet · Quoi ؟ ← COD · À/De qui-quoi ؟ ← COI · Où ؟ Quand ؟ ← CC · بعد être/devenir ← attribut.",e:"« Il boit du thé le matin » : du thé = COD ؛ le matin = CC de temps"},
+{re:/^Pronom relatif/,a:"انظر إلى الفعل بعد الفراغ: فعل + de ← dont؛ فعل + à ← ce à quoi / auquel؛ COD ← que؛ فاعل ← qui.",e:"« Le film dont je parle » (parler de)"},
+{re:/^Nombre de propositions/,a:"عدد القضايا = عدد الأفعال المصرّفة. المصدر واسم المفعول لا يُحسبان. ضع خطاً تحت كل فعل مصرّف وعدّها.",e:"« Il rentre et je sors » = 2 · « Je crois qu'il vient » = 2",k:["Proposition"]},
+{re:/RELATIVE/,a:"ابحث عن ضمير وصل (qui, que, dont, où) يكمل اسماً قبله. انتبه: « que » بعد فعل = complétive، و« que » بعد اسم = relative.",e:"« la variété de café que je cherchais » (relative)",k:["Subordonnée relative","Subordonnée complétive","Subordonnée circonstancielle"]},
+{re:/COMPLÉTIVE/,a:"جرّب تعويض الجملة بـ « cela »: إن صحّت فهي complétive. وتأكّد أن que ليس ضمير وصل بعد اسم.",e:"« Nous avouerons que… » = Nous avouerons cela",k:["Subordonnée complétive","Subordonnée relative","Subordonnée circonstancielle"]},
+{re:/CIRCONSTANCIELLE/,a:"ابحث عن أداة تبعية تدلّ على زمان/سبب/تنازل (quand, parce que, bien que, après que, jusqu'à ce que).",e:"« bien que la maison ne soit pas achevée » (تنازل)",k:["Subordonnée circonstancielle","Subordonnée complétive","Subordonnée relative"]},
+{re:/IMPERSONNELLE/,a:"الفاعل « il » لا يعود على شخص ولا يُعوَّض باسم. إن أمكن قولك « Pierre est grand » فهو شخصي.",e:"« Il est grand temps de partir » ← impersonnelle",k:["Phrase impersonnelle"]},
+{re:/COMPLEXE/,a:"عدّ الأفعال المصرّفة: أكثر من واحد = جملة معقّدة. تنبّه إلى الجمل الاعتراضية (dit-il) فهي فعل مصرّف.",e:"« Je n'ai, dit-il, jamais rien vu de tel » = قضيتان",k:["Phrase complexe","Phrase simple"]},
+{re:/INCORRECTEMENT/,a:"في الاستفهام نختار واحدة: إما inversion أو est-ce que، ولا نجمعهما.",e:"✓ Partira-t-il ? · ✓ Est-ce qu'il partira ? · ✗ Est-ce qu'il partira-t-il ?",k:["Phrase interrogative"]},
+{re:/phrase SIMPLE/,a:"جملة بسيطة = فعل مصرّف واحد. اشطب كل ما ليس فعلاً مصرّفاً وعدّ.",e:"« Un mois après, il reçut une autre. » = 1",k:["Phrase simple","Phrase complexe"]},
+{re:/COORDINATION/,a:"التنسيق بأداة عطف (mais, ou, et, donc, or, ni, car). أما comme/parce que/si فأدوات تبعية.",e:"« …car elle y envoyait tout le monde » (car: عطف)",k:["Coordination","Juxtaposition","Subordination"]},
+{re:/^Mode et temps/,a:"حدّد الزمن من النهاية والسياق: بعد de peur que / pour que / bien que ← subjonctif؛ -ions ← imparfait؛ -rions ← conditionnel.",e:"« nous courions » ≠ « nous courrions »"},
+{re:/conditionnel PRÉSENT/,a:"conditionnel présent = جذر المستقبل + نهايات imparfait (-rais, -rait…). انتبه: إن بقي r واحد فهو imparfait.",e:"« Elle secourrait » (conditionnel) ≠ « elle souriait » (imparfait)"},
+{c:"C",re:/^«.*condition que/,a:"à condition que + subjonctif. والحدث المنتهي قبل الحدث الرئيسي ← subjonctif passé (ayez + participe).",e:"« à condition que vous ayez terminé »"},
+{re:/^Infinitif/,a:"ارجع من الفعل المصرّف إلى مصدره: peignait ← peignons ← peindre.",e:"« éteignait » ← éteindre"},
+{re:/participe passé/,a:"avoir ← يوافق COD إن سبق الفعل؛ فعل + مصدر ← غالباً لا مطابقة؛ le = cela ← لا مطابقة؛ pronominal: COD قبل ← مطابقة، COI ← لا.",e:"« les lettres qu'elle a écrites » ؛ « elles se sont écrit » (écrire à qqn)"},
+{re:/^Passif → actif|^Actif → passif/,a:"في التحويل: COD يصبح فاعلاً، والفاعل يصبح complément d'agent بـ par، وزمن être هو زمن الفعل الأصلي، والمفعول يوافق الفاعل الجديد.",e:"« a résolu » ← « a été résolue » · « fut pris » ← « prit »",k:["Voix passive","C. d'agent"]},
+{re:/PASSIVE/,a:"المبني للمجهول: être + participe passé + (par). أفعال الحركة مع être (aller, rentrer, passer) ليست مجهولاً.",e:"« Il est puni par le maître » ≠ « Il est parti »",k:["Voix passive","C. d'agent"]},
+{re:/^Relation lexicale/,a:"قارن كلمتين: معنى مضاد؟ معنى متقارب؟ شكل متقارب بمعنى مختلف؟ نطق واحد بكتابة مختلفة؟",e:"pair / paire = homophones"},
+{re:/^Quelle liste/,a:"في كل لائحة ابحث عن الكلمة الدخيلة (ضد المعنى أو بعيدة عنه).",e:"alléger ≈ adoucir ≈ soulager ؛ « altérable » ≠ durable"},
+{re:/^Formation/,a:"حلّل الكلمة: سابقة (re-, in-, dé-)؟ لاحقة (-ment, -tion, -eur)؟ عناصر يونانية/لاتينية (thermo, -logue, -mètre)؟",e:"thermomètre = thermo + mètre"},
+{c:"L",re:/^«/,a:"اختر الكلمة حسب وظيفتها النحوية في الجملة (اسم، فعل، حرف)، لا حسب النطق.",e:"« un mets délicieux » (اسم) · « il met la table » (فعل)"},
+{re:/^Voyelle orale|^Consonne nasale/,a:"حلّل الصوت: orale/nasale، antérieure/postérieure، arrondie، fermée/ouverte، sonore/sourde، occlusive/constrictive.",e:"[u] « roue » : orale, postérieure, arrondie, fermée"},
+{re:/phonèmes vocaliques/,a:"16 صائتاً: 12 شفوياً [i e ɛ a ɑ ɔ o u y ø œ ə] + 4 أنفية [ɑ̃ ɛ̃ ɔ̃ œ̃]. ثم 3 أنصاف صوائت و17 صامتاً = 36 فونيماً.",e:""},
+{re:/semi-voyelles/,a:"ثلاث فقط: [j] (pied) · [ɥ] (nuit) · [w] (oui).",e:"",k:["[j]","[ɥ]","[w]"]},
+{re:/voyelles nasales/,a:"أربعة: [ɑ̃] (dans) · [ɛ̃] (vin) · [ɔ̃] (bon) · [œ̃] (brun).",e:""},
+{re:/« ch »/,a:"ch = [ʃ] (chat)، إلا الكلمات ذات الأصل اليوناني فهي [k].",e:"orchestre [k], chorale [k], chaos [k] ؛ chat [ʃ]"},
+{re:/entend \[s\]/,a:"s بين صائتين = [z]؛ s بعد صامت، وss، وç، وc قبل e/i = [s].",e:"poison [z] ؛ vraisemblable [s]"},
+{re:/phonème \[g\]/,a:"g قبل a/o/u = [g]؛ قبل e/i/y = [ʒ]؛ وأحياناً c = [g] (seconde).",e:"gare [g] ؛ gypse [ʒ]"},
+{re:/phonème \[t\]/,a:"t قبل ie/ion غالباً [s]؛ والوصل بـ d يُنطق [t].",e:"démocratie [si] ؛ grand‿arrêt [t]"},
+{re:/INACCEPTABLE/,a:"الوصل ممنوع قبل h aspiré (héros, haricot, honte) ومسموح قبل h muet (homme, horaire, hormone).",e:"les | héros ✗ ؛ les‿hommes ✓",k:["H muet / H aspiré","Liaison interdite"]},
+{re:/OBLIGATOIRE/,a:"الوصل إلزامي بين محدِّد+اسم، صفة+اسم، ضمير+فعل. وهو ممنوع بعد اسم مفرد وقبل h aspiré.",e:"les‿hirondelles ؛ un‿ami ؛ ils‿ont",k:["Liaison obligatoire","Liaison interdite","H muet / H aspiré"]},
+{re:/^Découpage syllabique/,a:"لكل مقطع صائت واحد؛ عند التقاء صامتين يُفصلان غالباً؛ والمقطع يميل إلى الانتهاء بصائت.",e:"é-lec-tri-ci-té"},
+{re:/^Transcription/,a:"e muet ← [ə] أو يسقط؛ ch=[ʃ]؛ on=[ɔ̃]؛ an/en=[ɑ̃]؛ ai=[ɛ]؛ ou=[u]؛ oi=[wa]؛ s بين صائتين=[z]؛ gn=[ɲ].",e:"« chat » [ʃa] ؛ « bon » [bɔ̃]"},
+{re:/^Type de description/,a:"حدّد الموضوع: شخص ← portrait؛ مكان ← topographique؛ مقارنة ← parallèle؛ تطوّر زمني ← chronologique.",e:"مقارنة ملك بأبيه ← parallèle"},
+{re:/^Type du texte|^Type dominant/,a:"مؤشرات: أحداث بترتيب زمني ← narratif؛ صفات ومكان ← descriptif؛ حجج وروابط ← argumentatif؛ أوامر ← injonctif؛ لماذا/لأن ← explicatif؛ وقائع ← informatif.",e:"« En premier lieu… En dernier lieu… » ← حجاجي"},
+{re:/^But de l'écrit|^Visée/,a:"اسأل: ماذا يريد الكاتب من القارئ؟ أن يشرح؟ يحذّر؟ يدافع عن فكرة؟ ثم اختر ما ينسجم مع النص كله.",e:"« usage domestique uniquement » ← تحذير/احتياط"},
+{re:/^Genre de l'extrait/,a:"مؤشرات: رسالة (نداء/توقيع) ← épistolaire؛ حوار + didascalies ← théâtral؛ أبيات ← poétique؛ أحداث ← narratif؛ حجج ← argumentatif.",e:"Beaumarchais ← théâtre ؛ Sévigné → lettre"},
+{re:/^À qui/,a:"عبارة « à part » تعني aparté: يسمعه الجمهور فقط ولا يسمعه الشخص الآخر في المشهد.",e:"« ROSINE, à part : Il me trompe. »",k:["Aparté","Monologue"]},
+{re:/^Intention/,a:"اسأل: ماذا يفعل الشخص بكلامه؟ يخبر؟ يتّهم؟ يبرّر؟ تأمّل الفعل الذي يناسب الجملة.",e:""},
+{re:/^Type de comique/,a:"حدّد سبب الضحك: كلمات؟ حركات؟ موقف؟ نقد عادات؟",e:"سقوط ← gestes · لبس ← situation"},
+{re:/^Terme/,a:"الجملة بين قوسين أو مائلة وفيها حركة = didascalie؛ ردّ طويل = tirade؛ كلام فردي = monologue.",e:"« (Il sort.) » ← didascalie",k:["Didascalie","Tirade","Aparté","Monologue","Répartie","Scène"]},
+{re:/^Tonalité/,a:"حدّد الشعور الغالب: ضحك ← comique؛ بطولة ← épique؛ شفقة ← pathétique؛ غير طبيعي ← fantastique؛ مشاعر ذاتية ← lyrique؛ قدر مأساوي ← tragique؛ سخرية ← ironique.",e:""},
+{re:/^Figure/,a:"أداة تشبيه ← comparaison؛ بلا أداة ← métaphore؛ صفة إنسان لشيء ← personnification؛ تضاد متجاور ← oxymore؛ تكرار بداية ← anaphore؛ مبالغة ← hyperbole؛ استبدال بعلاقة ← métonymie.",e:""},
+{re:/^Valeur/,a:"اسأل: ماذا يفيد الزمن هنا؟ استمراراً؟ تكراراً؟ حقيقة عامة؟ تخميناً؟ شرطاً؟",e:"« depuis l'aube » ← مدة",k:["De vérité générale"]},
+{re:/^Que évoquent|^Sentiment|^Trait de caractère/,a:"ارجع إلى النص: الأفعال والصفات والعبارات تكشف الشعور أو الطبع. لا تعتمد على رأيك.",e:""},
+{re:/^Lien logique/,a:"اختبر الرابط: mais/cependant ← تضاد؛ donc ← نتيجة؛ car ← سبب؛ c'est-à-dire ← شرح.",e:""},
+{re:/^Cause|^Pourquoi/,a:"الجواب موجود في النص مباشرة؛ ابحث عن الحدث السابق أو عن « parce que / car ».",e:""},
+{re:/^Moralité/,a:"الحكمة = الدرس العام من القصة، لا حدثاً فيها. اسأل: ماذا نتعلّم؟",e:""},
+{re:/^Type de vers|^Nombre de syllabes/,a:"عدّ المقاطع: e muet يُعدّ قبل صامت، ويسقط قبل صائت وفي آخر البيت.",e:"alexandrin = 12 (6+6) ؛ octosyllabe = 8"},
+{re:/^Rimes/,a:"انظر نهايات الأبيات: AABB ← plates، ABAB ← croisées، ABBA ← embrassées. ثم عدد الأصوات المتطابقة: 1 pauvre، 2 suffisante، 3+ riche.",e:"amour / jour ← suffisante"},
+{re:/^Connecteurs/,a:"ابدأ بما يفتتح (d'abord…)، ثم الروابط الزمنية والمنطقية، وانتهِ بالخاتمة (enfin, donc).",e:"D'abord… ensuite… enfin ؛ Mais… donc"},
+{re:/^Mots dans l'ordre|^Ordre des phrases|^Ordre des parties/,a:"ابحث عن المقدمة (situation initiale)، ثم الأحداث بترتيب زمني، وأخيراً النتيجة. انتبه إلى الضمائر: الاسم يسبق الضمير.",e:"« Il était une fois… » ← أول جزء",k:["Situation initiale","Élément perturbateur","Péripéties","Résolution","Situation finale"]},
+{re:/^Ordre des vers/,a:"اعتمد على القافية والمعنى وعلامات الترقيم (النقطة، الحرف الكبير).",e:""},
+{re:/^Quelle partie du conte/,a:"الترتيب: initiale ← perturbateur ← péripéties ← résolution ← finale. الأخيرة تقدّم وضعاً جديداً مستقراً.",e:"« Depuis ce jour… »",k:["Situation initiale","Élément perturbateur","Péripéties","Résolution","Situation finale"]},
+{re:/^Quelle réplique/,a:"نهاية الحوار: تحية وداع أو شكر أو اتفاق (Au revoir, Merci, À bientôt).",e:""},
+{re:/lettre administrative/,a:"الترتيب: المرسل ← المكان والتاريخ ← المرسل إليه ← الموضوع ← صيغة النداء ← المتن ← صيغة التحية ← التوقيع.",e:"",k:["Lettre administrative"]}
+];
+const ruleFor=r=>RU.find(x=>(!x.c||x.c===r.c)&&x.re.test(r.s));
+
+const opts=r=>r.e==="23"?r.o:[...r.o,"Aucun des choix précédents"];
+function ans(r){const k=AN[r.id];if(k==="?")return '<details><summary>الجواب</summary><div class="st">غير محدد: رموز الخيارات غير واضحة في الصورة</div></details>';const t=opts(r)["ABCDE".indexOf(k)]||"";return '<details><summary>الجواب</summary><div class="st">'+k+(t&&t.length<90?" — "+t:"")+(U.has(r.id)?" (محتمل)":"")+'</div></details>'}
+function info(r){const ru=ruleFor(r);let h="";
+if(ru){h+='<div class="rl">💡 <b>طريقة الحل:</b> '+ru.a+(ru.e?'<span class="eg"><bdi dir="ltr">'+ru.e+'</bdi></span>':'')+'</div>';
+(ru.k||[]).forEach(k=>{const e=M[n(k)];if(e)h+=eh(e,true)})}
+if(!inl){const L="ABCDE";opts(r).forEach((o,i)=>{const l=look(o);if(l.length)h+='<div class="cp"><b>'+L[i]+'</b> '+l.map(e=>'<span class="k"><bdi dir="ltr">'+e.k+'</bdi></span> — '+e.ar+(e.ex?' <span class="eg"><bdi dir="ltr">'+e.ex+'</bdi></span>':'')).join("<br>")+'</div>'})}
+return h?'<details><summary>📘 شرح المفاهيم</summary>'+h+'</details>':""}
+
+let cat="all",ex="all",view="q",inl=true,done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem("fr_done")||"[]"));const v=localStorage.getItem("fr_inl");if(v!==null)inl=v==="1"}catch(e){}
+const $=id=>document.getElementById(id);
+function chips(el,items,cur,fn){el.innerHTML="";items.forEach(([k,t])=>{const b=document.createElement("button");b.className="chip"+(cur===k?" on":"");b.textContent=t;b.onclick=()=>fn(k);el.appendChild(b)})}
+function renderG(s){
+let h="",c=0;
+G.forEach(([t,o])=>{const ks=Object.keys(o).filter(k=>!s||(k+" "+o[k][0]+" "+o[k][1]).toLowerCase().includes(s));
+if(!ks.length)return;h+='<h2 class="h">'+t+'</h2>';
+ks.forEach(k=>{c++;h+='<div class="card"><div class="st"><bdi dir="ltr">'+k+'</bdi></div>'+eh({k:k,ar:o[k][0],ex:o[k][1]},false)+'</div>'})});
+$("mt").textContent=c+" مفهوم";$("pg").style.width="0";
+$("list").innerHTML=h||'<p class="meta">لا توجد نتائج.</p>'}
+function render(){
+const s=$("q").value.trim().toLowerCase();
+chips($("vw"),[["q","📝 الأسئلة"],["g","📖 القاموس"],["inl","الشرح بجانب الخيارات: "+(inl?"✓ يعمل":"✗ متوقف")]],view,k=>{if(k==="inl"){inl=!inl;try{localStorage.setItem("fr_inl",inl?"1":"0")}catch(e){}}else view=k;render()});
+$("cats").style.display=$("exs").style.display=view==="g"?"none":"flex";
+if(view==="g"){renderG(s);return}
+const cnt=k=>R.filter(r=>k==="all"||r.c===k).length;
+chips($("cats"),[["all","الكل ("+R.length+")"],...Object.keys(C).map(k=>[k,C[k]+" ("+cnt(k)+")"])],cat,k=>{cat=k;render()});
+chips($("exs"),[["all","كل الدورات"],...Object.keys(X).map(k=>[k,X[k]])],ex,k=>{ex=k;render()});
+const L=R.filter(r=>(cat==="all"||r.c===cat)&&(ex==="all"||r.e===ex)&&(!s||(r.s+" "+r.o.join(" ")).toLowerCase().includes(s)));
+$("mt").textContent=L.length+" سؤال معروض · "+done.size+" تمت مراجعته";
+$("pg").style.width=(done.size/R.length*100)+"%";
+let h="",last="";
+L.forEach(r=>{if(cat==="all"&&r.c!==last){last=r.c;h+=`<h2 class="h">${C[r.c]}</h2>`}
+h+=`<div class="card${done.has(r.id)?" done":""}"><div class="top"><span class="tag">${X[r.e]}</span><span>Q${r.n}</span></div><div class="st">${r.s}</div><ol>${opts(r).map((o,i)=>`<li><b>${"ABCDE"[i]}</b>${o}${inl?cx(o):""}</li>`).join("")}</ol>${info(r)}${ans(r)}<button class="d" data-i="${r.id}">${done.has(r.id)?"↩︎ إلغاء المراجعة":"✓ تمت المراجعة"}</button></div>`});
+$("list").innerHTML=h||'<p class="meta">لا توجد نتائج.</p>';
+$("list").querySelectorAll("button.d").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;done.has(i)?done.delete(i):done.add(i);try{localStorage.setItem("fr_done",JSON.stringify([...done]))}catch(e){}render()})}
+$("q").oninput=render;render();
+</script><script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body></html>
